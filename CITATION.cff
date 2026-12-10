@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "ultrasound-vasculAI"
-version: "0.1.0"
+version: "0.1.1"
 date-released: "2026-12-10"
 authors:
   - family-names: Kemble-Diaz
@@ -26,7 +26,7 @@ repository-code: "https://github.com/camKD98/ultrasound-vasculAI"
 preferred-citation:
   type: software
   title: "ultrasound-vasculAI"
-  version: "0.1.0"
+  version: "0.1.1"
   authors:
     - family-names: Kemble-Diaz
       given-names: Cambrin

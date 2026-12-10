@@ -9,9 +9,9 @@ vessel walls through the whole recording, fits a pulse-by-pulse model of width
 change, and produces QC tables, dilation time-series plots, an optimization
 audit, and an image review pack for frames that need a human look.
 
-This is **research software** (MIT license, v0.1.0). The tracker is
+This is **research software** (MIT license, v0.1.1). The tracker is
 semi-automated and user-initialized — it is not automatic vessel detection —
-and the scientific caveats below should be read before using the outputs.
+and the checks below should be read before using the outputs.
 
 ## Features
 
@@ -32,27 +32,29 @@ and the scientific caveats below should be read before using the outputs.
   percent change.
 - **Optimization audit + weird-frame review pack**: transparent triage metrics
   and exact per-q overlay images for frames worth eyeballing.
-- **Optional depth calibration**: auto-detection of GE ultrasound depth ticks
-  to add a provisional mm axis.
+- **Optional depth calibration**: pixel-to-millimetre conversion via
+  ultrasound depth-tick detection or a manually set scale, adding a mm axis
+  to plots.
 
-## Scientific caveats (read before analysing)
+## Before analysing: what to check
 
-- **Primary endpoints are systolic/maximum width and the pulse-adjusted
-  baseline.** Diastolic/minimum width is secondary and uncertain — at low rpm
-  the vessel may genuinely collapse below its neutral baseline, so a "minimum"
-  width can be real rather than a tracking failure.
-- **Within-video relative change is the validated measure.** Percent or
-  relative diameter change within a video is the main scientific endpoint.
-  Absolute millimetre measurements are **not** currently validated; mm axes in
-  plots come from provisional auto-calibration of the ultrasound depth ticks
-  and should be visually confirmed before use.
+- **The tracker is semi-automated and user-initialized** — it is not automatic
+  vessel detection. It follows walls you initialize; a bad transect or a wall
+  that leaves the search region can produce wrong tracks. That is what the QC
+  columns, use tiers, and review pack are for — inspect them for whichever
+  endpoints your analysis uses (systolic/maximum width, diastolic/minimum
+  width, amplitude, baseline).
+- **Absolute millimetre measurements are supported** when the
+  pixel-to-millimetre calibration is correct. The `calibrate` stage can
+  auto-detect depth ticks on GE-style ultrasound displays, but tick layouts
+  differ between scanners and machines — if auto-detection fails or looks
+  wrong, measure the scale yourself and set `scale_calibration.px_per_mm`
+  (and `user_confirmed=true` after checking) in
+  `config/pump_protocol_batch.json`. Within-video percent/relative change does
+  not require calibration and remains a useful endpoint on its own.
 - **Abrupt sustained changes may be real.** Drug, probe, or protocol changes
   can produce genuine step changes in vessel width. The audit flags sustained
   steps for *visual review*; they are not automatically treated as artefacts.
-- **The tracker is semi-automated.** It follows walls you initialize; it does
-  not find vessels on its own. A bad transect or a wall that leaves the search
-  region can produce wrong tracks — that is what the QC columns and review
-  pack are for.
 - **Dynamic-centre recovery is advanced and manual.** A two-pass
   coarse-to-fine mode exists for videos where walls make very large rapid
   excursions, but it is off by default, requires expert review of the result,
@@ -192,45 +194,22 @@ Common `uvai run` options:
 
 See `docs/configuration.md` for every parameter.
 
-## Images
+## Example outputs
 
-Examples of pipeline outputs (figures in `docs/figures/`):
+Two figures from `docs/figures/` illustrate typical pipeline output:
 
-![Batch dilation time series overview](docs/figures/batch_dilation_timeseries_overview.png)
+![Example dilation time series](docs/figures/acetylcholine_dilation_selected.png)
 
-*Overview of percent-change dilation time series across a batch of videos.
-Systolic (maximum) width is the primary endpoint; diastolic/minimum width is
-shown but is secondary and can be uncertain at low rpm.*
+*A per-video dilation time series: measured width, fitted pulse waveform,
+percent change relative to the reference width, and per-cycle QC tiers
+shown as marker styles.*
 
-![Acetylcholine dilation, original vs selected tracking](docs/figures/acetylcholine_dilation_original.png)
+![Wall-tracking overlay at a flagged frame](docs/figures/acetylcholine_wall_identity_t444.png)
 
-*The same video tracked two ways. The top/original run shows an artificial
-abrupt dilation step near t≈444 s caused by the far wall locking onto a
-shallower wrong echo line; after expert review the wall identity was corrected
-(selected run, next figure) and the step disappears.*
-
-![Acetylcholine dilation, selected tracking](docs/figures/acetylcholine_dilation_selected.png)
-
-*Selected dynamic-centre tracking of the same acetylcholine video after
-expert review — the artificial step at t≈444 s is corrected.*
-
-![Wall identity check at t≈444 s](docs/figures/acetylcholine_wall_identity_t444.png)
-
-*Frame-level wall-identity check at the disputed time. This kind of visual
-inspection is exactly what the weird-frame review pack is for.*
-
-![Large-excursion search failure and selective correction](docs/figures/epicatechin_dynamic_radius_t47.png)
-
-*A case where the vessel wall makes a very large rapid excursion: with the
-fixed search radius the true wall leaves the search region (left); a
-selective dynamic-centre re-track recovers it (right). This illustrates the
-failure mode the advanced dynamic-centre mode addresses — it is a single-video
-demonstration, not evidence the mode is safe for whole batches.*
-
-![Optimization audit overview](docs/figures/optimization_audit_overview.png)
-
-*Optimization audit overview: per-video QC metrics and triage tiers used to
-prioritise which videos/cycles need visual review before scientific use.*
+*A review-pack overlay at a frame flagged for visual inspection. Yellow =
+near-wall tracks, magenta = far-wall tracks, `o` = direct detection,
+`x` = fallback/interpolated position. Checking overlays like this is how you
+confirm the tracked walls sit on the vessel echoes.*
 
 ## Troubleshooting
 

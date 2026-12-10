@@ -1,6 +1,6 @@
 # Release validation notes
 
-Validation performed on 2026-12-10 before the v0.1.0 release candidate.
+Validation performed on 2026-12-10 before the v0.1.0 release candidate. The v0.1.1 documentation-only patch was additionally rebuilt successfully (`uv build`) after these edits.
 
 ## Environment
 

@@ -71,19 +71,21 @@ calibrate -> surface -> guides -> fullvideo -> motion_qc
 ```
 
 `calibrate` only runs when `depth_calibration.enabled` is true (default off —
-mm axes are optional/provisional). Feature toggles can remove downstream
+mm axes are optional and require calibration). Feature toggles can remove downstream
 stages automatically (e.g. `--no-motion-qc` stops everything after
 `fullvideo`).
 
 ### calibrate — depth-scale calibration (optional, off by default)
 
 Script: `calibrate_ultrasound_depth_scale.py`.
-Reads the manifest and source videos, detects the ultrasound machine's depth
-ticks on a chosen frame, and writes `results/depth_calibration/` (CSV/JSON +
+Reads the manifest and source videos, detects depth ticks on a chosen frame,
+and writes `results/depth_calibration/` (CSV/JSON +
 `protocol_update_report.json`) and updates `pump_protocol_batch.json` with
-`scale_calibration.px_per_mm`. The result is **provisional** — visually
-confirm tick detection before trusting mm values. Enable with
-`--set depth_calibration.enabled=true`.
+`scale_calibration.px_per_mm`. Tick detection is tuned for GE-style depth
+scales; layouts differ between ultrasound scanners and displays, so always
+inspect the detection figures and report before trusting mm values — or set
+`px_per_mm` manually in the protocol JSON (see
+`docs/configuration.md`). Enable with `--set depth_calibration.enabled=true`.
 
 ### surface — sparse surface tracking
 
@@ -181,7 +183,7 @@ baseline, with QC-tier marker styles and rpm step on a secondary axis) plus
 `fig_dilation_timeseries_<video>.png`, the
 `batch_dilation_timeseries_overview.png` contact sheet, and
 `batch_dilation_timeseries_index.csv`. If the protocol has a positive
-`px_per_mm`, a provisional mm axis is added.
+`px_per_mm`, a mm axis is added alongside the pixel/percent axes.
 
 ### audit — optimization audit
 
@@ -247,7 +249,8 @@ fixed search radius, a two-pass approach exists:
    `dynamic_centers_error_policy` (`fallback` default) controls behaviour when
    a prior file is missing/corrupt.
 
-This mode is **expert-level**: it was validated on single problem videos, not
-across a batch, and it can trade stability for excursion recovery. Always
+This mode is **expert-level**: it has only been exercised on individual
+problem videos, not across a batch, and it can trade stability for excursion
+recovery. Always
 compare overlays and QC before using its outputs scientifically. Videos
 without a prior NPZ keep fixed centres, so unaffected videos are unchanged.

@@ -117,12 +117,15 @@ without a prior file are unaffected.
 
 | Key | Default | Meaning |
 |---|---|---|
-| `enabled` | false | Run the `calibrate` stage (GE depth-tick detection → provisional `px_per_mm`) |
+| `enabled` | false | Run the `calibrate` stage (GE-style depth-tick detection → `px_per_mm`, to be verified) |
 | `frame_idx` | 0 | Video frame used for tick detection (0 = first frame) |
 
-Auto-calibrated scales are provisional: confirm the detected tick grid in
-`results/depth_calibration/` figures/report and set
-`user_confirmed=true` in the protocol JSON after visual review.
+Auto-detected scales need verification: tick layouts differ between scanners
+and displays, so confirm the detected tick grid in `results/depth_calibration/`
+figures/report before trusting mm values, and set `user_confirmed=true` in the
+protocol JSON after visual review. If detection does not match your scanner,
+measure the pixel-per-mm scale yourself and set `scale_calibration.px_per_mm`
+manually instead.
 
 ## `motion_qc`
 
@@ -178,9 +181,12 @@ This file defines, per video: `segments` (piecewise-constant `rpm(t)` with
   `review_status: "user_confirmed"`, `user_confirmed: true`, and add
   `user_correction_notes`; pass the edited file via the protocol JSON
   mechanism used by the stage scripts.
-- `scale_calibration.px_per_mm` is only needed for absolute-mm reporting;
-  relative/percent analysis does not require it. Auto-calibration comes from
-  GE depth-tick detection and needs visual confirmation.
+- `scale_calibration.px_per_mm` enables absolute-mm reporting and axes;
+  relative/percent analysis does not require it. Automatic calibration uses
+  GE-style depth-tick detection, which may not match every scanner or display
+  layout — for other systems, set `px_per_mm` manually (e.g. from known
+  depth-tick spacing or a calibration phantom) and set `user_confirmed=true`
+  after checking.
 
 ## Known limitations / inconsistencies to be aware of
 

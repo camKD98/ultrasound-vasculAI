@@ -13,8 +13,11 @@ minority of wrong q positions usually does not dominate. Other width columns
 (`surface_median_width_px`, `surface_best_segment_width_px`,
 `temporal_width_px`, per-wall midpoints) are diagnostics.
 
-All widths are in **pixels**. Percent/relative change within a video is the
-validated endpoint; mm values are provisional auto-calibration only.
+All widths are in **pixels**. Absolute millimetre values are supported when
+`scale_calibration.px_per_mm` is correctly calibrated (see
+`docs/configuration.md` — auto-detection targets GE-style depth ticks, so
+verify or set the scale manually for other scanners). Within-video
+percent/relative change does not require calibration.
 
 ## Consensus table (`axis_fullvideo` consensus CSV)
 
@@ -71,10 +74,11 @@ usually mean tracking failure, not physiology.
 `pulse_cycles.csv` has one row per cycle with `width_systolic_px`,
 `width_diastolic_px`, amplitudes, and `partial_cycle`/`bad_cycle` flags.
 
-**Endpoint guidance**: use systolic/maximum width and the pulse-adjusted
-baseline as primary endpoints. Diastolic/minimum width is secondary — at low
-rpm the vessel can genuinely collapse, so a very small "diastolic" width may be
-real rather than an error.
+**Endpoint guidance**: cycle rows provide systolic/maximum and
+diastolic/minimum widths plus pulse amplitude — which endpoints to use is a
+scientific decision for your experiment. Whichever endpoints you rely on, base
+your summaries on the per-cycle QC tiers below and visually check flagged
+cycles in the review pack.
 
 ## Cycle-level QC tiers
 
