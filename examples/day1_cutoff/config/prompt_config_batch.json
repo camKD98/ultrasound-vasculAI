@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "notes": "Auto-derived batch crops from full-frame endpoint clicks (crop = endpoint bbox + margins, clipped to frame). SAM point/box fields omitted: full-video wall tracking does not use them. Prototype entries copied verbatim from prompt_config_multipoint.json.",
+  "videos": {
+    "Day1_cutoff20240813185808": {
+      "condition": "cutoff",
+      "crop_xywh": [
+        640,
+        82,
+        94,
+        132
+      ],
+      "legacy_roi_xywh": [
+        650,
+        97,
+        74,
+        102
+      ]
+    }
+  }
+}

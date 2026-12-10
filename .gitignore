@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+# User-generated analysis projects/results
+local_runs/
+demo_run/
+# OS/editor
+.DS_Store
+Thumbs.db

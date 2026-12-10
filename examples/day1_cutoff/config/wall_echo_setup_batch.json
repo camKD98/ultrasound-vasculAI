@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-09T13:19:17.037772+00:00",
+  "note": "Batch wall-echo setup. Prototype videos copied verbatim; other videos have endpoints converted to CROP coordinates.",
+  "videos": [
+    {
+      "video": "Day1_cutoff20240813185808",
+      "short_name": "D1_cutoff20240813185808",
+      "setup_frame_idx": 3626,
+      "min_wall_separation_px": 4,
+      "max_wall_separation_px": 13,
+      "search_radius_px": 9,
+      "extension_px": 22,
+      "mask_gate": false,
+      "gate_x0": null,
+      "gate_x1": null,
+      "x1": 48.9,
+      "y1": 49.7,
+      "x2": 45.3,
+      "y2": 81.8
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+video,status,detail
+Day1_cutoff20240813185808,ok,"crop_xywh=[640, 82, 94, 132] legacy_roi_xywh=[650, 97, 74, 102]"
+Day1_cutoff20240813185808,ambiguous_protocol,needs_user_review

@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ultrasound-vasculAI"
+version = "0.1.0"
+description = "Semi-automated ultrasound vessel wall tracking and pulsatile dilation analysis"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "Cameron Brown"},
+]
+keywords = ["ultrasound", "vessel", "wall-tracking", "vascular", "image-analysis"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "matplotlib>=3.7",
+  "opencv-python>=4.8",
+  "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "build>=1.0"]
+
+[project.scripts]
+uvai = "ultrasound_vasculai.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ultrasound_vasculai = [
+  "stages/*.py",
+  "stages/*.html",
+  "modern_prototype/*.json",
+  "modern_prototype/results/wall_echo_user_setup/*.json",
+  "bundled_examples/day1_cutoff/videos/*.mp4",
+  "bundled_examples/day1_cutoff/config/*",
+  "bundled_examples/day1_cutoff/setup/*.json",
+]

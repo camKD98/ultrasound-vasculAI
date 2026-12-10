@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "notes": "Iterated hand-selected prompts after inspecting first smoke-test overlays. Multiple positive points lie approximately along the dark vessel-lumen centreline; negative points are placed on bright boundary/tissue structures where identifiable. Coordinates are full-frame x/y pixels. These prompts are exploratory and video-specific, not an automated prompting method.",
+  "videos": {
+    "Day_1_7-28rpm_20231128165804": {
+      "condition": "7-28rpm",
+      "crop_xywh": [550, 70, 160, 180],
+      "legacy_roi_xywh": [575, 93, 115, 148],
+      "box_xyxy": [580, 148, 685, 178],
+      "positive_points_xy": [[590, 175], [620, 166], [675, 152]],
+      "negative_points_xy": [[590, 160], [620, 159], [675, 140], [590, 188], [620, 170], [675, 165]]
+    },
+    "Day_2_nitroglycerine_20231129173323": {
+      "condition": "nitroglycerin",
+      "crop_xywh": [550, 95, 220, 180],
+      "legacy_roi_xywh": [581, 120, 157, 125],
+      "box_xyxy": [590, 165, 725, 205],
+      "positive_points_xy": [[600, 194], [650, 185], [700, 173]],
+      "negative_points_xy": [[600, 176], [650, 168], [700, 158], [600, 205], [650, 200], [700, 188]]
+    },
+    "Day_2_4.46microm_epctcn_20240814111722": {
+      "condition": "epicatechin",
+      "crop_xywh": [495, 95, 175, 160],
+      "legacy_roi_xywh": [524, 120, 117, 101],
+      "box_xyxy": [525, 138, 640, 192],
+      "positive_points_xy": [[535, 168], [585, 158], [620, 151]],
+      "negative_points_xy": [[535, 145], [585, 140], [620, 135], [535, 180], [585, 188], [620, 172]]
+    }
+  }
+}

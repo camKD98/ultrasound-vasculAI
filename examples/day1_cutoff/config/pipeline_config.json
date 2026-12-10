@@ -1,0 +1,94 @@
+{
+  "surface": {
+    "time_stride": 3,
+    "roi_half_width_px": 15.0,
+    "roi_step_px": 2.0,
+    "pad_frames": 30,
+    "max_candidates": 4,
+    "move_weight": 0.08,
+    "width_weight": 0.02,
+    "sep_weight": 0.02,
+    "spatial_position_weight": 0.4,
+    "spatial_width_weight": 0.25,
+    "spatial_sep_weight": 0.05,
+    "coupling_weight": 0.1,
+    "iterations": 2,
+    "anchor_weight": 0.2,
+    "bracket_bonus": 0.0,
+    "brightness_weight": 0.8,
+    "fallback_cost": 1.5,
+    "min_evidence_fraction": 0.5,
+    "min_mean_min_score": 0.0,
+    "max_spatial_mad_px": 3.0
+  },
+  "axis_guides": {
+    "guide_min_points": 5,
+    "guide_quality_min": 0.1,
+    "guide_slope_tolerance": 0.15
+  },
+  "tracking": {
+    "time_stride": 3,
+    "roi_half_width_px": 15.0,
+    "roi_step_px": 2.0,
+    "search_radius_px": 14.0,
+    "chunk_analysed_frames": 1000,
+    "chunk_overlap_analysed_frames": 150,
+    "max_candidates": 4,
+    "move_weight": 0.08,
+    "width_weight": 0.02,
+    "sep_weight": 0.02,
+    "spatial_position_weight": 0.4,
+    "spatial_width_weight": 0.25,
+    "spatial_sep_weight": 0.05,
+    "coupling_weight": 0.1,
+    "iterations": 2,
+    "anchor_weight": 0.2,
+    "bracket_bonus": 0.0,
+    "brightness_weight": 0.8,
+    "fallback_cost": 1.5,
+    "min_evidence_fraction": 0.5,
+    "min_mean_min_score": 0.0,
+    "max_spatial_mad_px": 3.0,
+    "low_confidence_threshold": 0.02,
+    "dynamic_centers_dir": "",
+    "dynamic_centers_error_policy": "fallback"
+  },
+  "depth_calibration": {
+    "enabled": false,
+    "frame_idx": 0
+  },
+  "motion_qc": {
+    "enabled": true,
+    "baseline_half_window_s": 0.4,
+    "spike_sigma_mult": 3.0,
+    "spike_min_resid_px": 2.5,
+    "spike_max_duration_s": 0.6,
+    "motion_z_threshold": 5.0,
+    "motion_mag_per_s_min": 1.5,
+    "motion_support_z": 8.0,
+    "motion_support_window_s": 0.25,
+    "skip_motion": false
+  },
+  "pump_inference": {
+    "enabled": true
+  },
+  "pulse_analysis": {
+    "enabled": true,
+    "min_wall_direct_fraction": 0.625
+  },
+  "cycle_qc": {
+    "enabled": true
+  },
+  "plots": {
+    "enabled": true
+  },
+  "audit": {
+    "enabled": true
+  },
+  "review_pack": {
+    "enabled": true,
+    "max_panels": 11,
+    "dedup_s": 1.0,
+    "pair_offset_s": 4.0
+  }
+}

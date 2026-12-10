@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-07T18:53:44.357Z",
+  "recovered_from": "browser_local_storage",
+  "videos": [
+    {
+      "video": "Day_1_7-28rpm_20231128165804",
+      "short_name": "D1_7-28rpm",
+      "setup_frame_idx": 43058,
+      "x1": 102,
+      "y1": 62.9,
+      "x2": 115.8,
+      "y2": 107.9,
+      "min_wall_separation_px": 4,
+      "max_wall_separation_px": 13,
+      "search_radius_px": 9,
+      "extension_px": 22,
+      "mask_gate": false,
+      "gate_x0": null,
+      "gate_x1": null
+    },
+    {
+      "video": "Day_2_4.46microm_epctcn_20240814111722",
+      "short_name": "D2_4.46microm_epctcn",
+      "setup_frame_idx": 4866,
+      "x1": 83.2,
+      "y1": 51.3,
+      "x2": 89.5,
+      "y2": 77.1,
+      "min_wall_separation_px": 4,
+      "max_wall_separation_px": 18,
+      "search_radius_px": 9,
+      "extension_px": 22,
+      "mask_gate": false,
+      "gate_x0": null,
+      "gate_x1": null
+    },
+    {
+      "video": "Day_2_nitroglycerine_20231129173323",
+      "short_name": "D2_nitroglycerine",
+      "setup_frame_idx": 17947,
+      "x1": 138,
+      "y1": 57,
+      "x2": 151.7,
+      "y2": 86.4,
+      "min_wall_separation_px": 4,
+      "max_wall_separation_px": 13,
+      "search_radius_px": 9,
+      "extension_px": 22,
+      "mask_gate": false,
+      "gate_x0": null,
+      "gate_x1": null
+    }
+  ]
+}

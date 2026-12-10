@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "ultrasound-vasculAI"
+version: "0.1.0"
+date-released: "2026-12-10"
+authors:
+  - family-names: Brown
+    given-names: Cameron
+abstract: >-
+  Semi-automated ultrasound vessel wall-tracking and pulsatile dilation
+  analysis. A command-line pipeline that tracks near/far vessel walls from
+  user-initialized transects through full ultrasound videos, fits pulse-cycle
+  width dynamics, and produces QC tables, dilation time-series plots, an
+  optimization audit, and a visual review pack. Research software; outputs are
+  primarily within-video relative width changes.
+keywords:
+  - ultrasound
+  - vessel wall tracking
+  - vascular imaging
+  - pulsatile dilation
+  - image analysis
+  - research software
+license: MIT
+preferred-citation:
+  type: software
+  title: "ultrasound-vasculAI"
+  version: "0.1.0"
+  authors:
+    - family-names: Brown
+      given-names: Cameron
+  year: 2026

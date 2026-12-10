@@ -1,0 +1,2 @@
+video,filename,relpath,video_relpath,fps,width,height,n_frames,duration_s,condition,rpm_hint,is_prototype,suggests_cutoff,suggests_step_7_28
+Day1_cutoff20240813185808,Day1_cutoff20240813185808_converted.mp4,Day1_cutoff20240813185808_converted.mp4,Day1_cutoff20240813185808_converted.mp4,59.84105364697243,1024,768,7253,121.20441666666667,cutoff,,False,True,False

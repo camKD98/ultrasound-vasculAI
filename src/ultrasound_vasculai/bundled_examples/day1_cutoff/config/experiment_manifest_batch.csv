@@ -1,0 +1,4 @@
+video,condition,video_relpath,manual_csv_relpath,slice_1based,frame_idx,time_s,cluster_id,within_cluster_order,video_fps,video_width,video_height,video_nb_frames
+Day1_cutoff20240813185808,cutoff,Day1_cutoff20240813185808_converted.mp4,,1451,1450,24.230856771910474,0,1,59.84105364697243,1024,768,7253
+Day1_cutoff20240813185808,cutoff,Day1_cutoff20240813185808_converted.mp4,,3627,3626,60.593852865480955,1,1,59.84105364697243,1024,768,7253
+Day1_cutoff20240813185808,cutoff,Day1_cutoff20240813185808_converted.mp4,,5803,5802,96.95684895905143,2,1,59.84105364697243,1024,768,7253

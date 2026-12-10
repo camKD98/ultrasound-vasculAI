@@ -1,0 +1,63 @@
+{
+  "schema": "pump_protocol_prototype/v1",
+  "description": "Per-video pump/pulsatile protocol metadata for the batch wall-tracking dataset. Entries inferred from filenames/conditions are USER-REVIEWABLE (user_confirmed=false); the three prototype entries are copied verbatim from pump_protocol_prototype.json.",
+  "review_instructions": "To correct or confirm protocols: copy this JSON file, edit segment t_start_s/t_end_s/rpm, analysis_start_s/analysis_end_s, and each video's scale_calibration fields as needed; set review_status to 'user_confirmed' and user_confirmed to true once satisfied; add user_correction_notes describing changes. Pass the edited copy to analyze_fullvideo_pulse.py via --protocol-json. Pixel-to-mm scale differs between videos; px_per_mm is left null until the user clicks two points on the visible ultrasound scale and enters their true distance.",
+  "status": "provisional_inferred_user_reviewable",
+  "pulses_per_revolution": 4,
+  "pulse_frequency_hz_formula": "pulse_frequency_hz = rpm / 15  (4 pulses/rev * rpm rev/min / 60 s/min)",
+  "frequency_model": "piecewise-constant rpm(t) from 'segments'; pulse phase is the time integral of rpm(t)/15 Hz",
+  "segment_schema": {
+    "t_start_s": "inclusive start time in seconds",
+    "t_end_s": "exclusive end time in seconds (clamped to the video's analysed range by the analysis script)",
+    "rpm": "pump revolutions per minute (float allowed)",
+    "label": "optional human-readable label"
+  },
+  "scale_calibration_schema": {
+    "status": "not_calibrated | auto_calibrated | calibrated | user_confirmed",
+    "px_per_mm": "pixels per mm derived from the two clicked scale points; null until calibrated",
+    "point1_image_xy": "first user-clicked point on the visible ultrasound scale, image [x, y] px; null until set",
+    "point2_image_xy": "second user-clicked point on the visible ultrasound scale, image [x, y] px; null until set",
+    "true_distance_mm": "true distance in mm between the two clicked points; null until set",
+    "notes": "Calibration workflow: user clicks two points on the visible ultrasound scale and enters their true distance; px_per_mm = pixel distance / true_distance_mm. Not required for relative/percent-change validation but useful for absolute mm reporting.",
+    "method": "depth_scale_tick_detection or manual two-point measurement; null until set",
+    "user_confirmed": "boolean; false for automatic detections until visually reviewed"
+  },
+  "videos": {
+    "Day1_cutoff20240813185808": {
+      "protocol_type": "constant",
+      "rpm": null,
+      "evidence": "No rpm/condition hint could be inferred from the filename; user must define segments after inspecting the video.",
+      "protocol_source": "spectral_inference_from_tracked_width",
+      "review_status": "example_pre_reviewed_constant_7rpm",
+      "user_confirmed": true,
+      "user_correction_notes": "Pre-reviewed example protocol for software demonstration; verify protocols for new datasets.",
+      "analysis_start_s": null,
+      "analysis_end_s": null,
+      "scale_calibration": {
+        "status": "auto_calibrated",
+        "px_per_mm": 10.4593,
+        "point1_image_xy": null,
+        "point2_image_xy": null,
+        "true_distance_mm": null,
+        "notes": "Pixel-to-mm scale differs between videos. To calibrate: user clicks two points on the visible ultrasound scale and enters their true distance; px_per_mm = pixel distance / true_distance_mm. Auto-calibrated from GE depth-scale tick spacing (minor tick interval = 2.5 mm); requires visual review.",
+        "method": "depth_scale_tick_detection",
+        "user_confirmed": false,
+        "minor_interval_px": 26.1484,
+        "grid_inlier_frac": 0.9286
+      },
+      "segments": [
+        {
+          "t_start_s": 0.0,
+          "t_end_s": 122.0,
+          "rpm": 7.0,
+          "label": "7rpm"
+        }
+      ],
+      "spectral_confidence": "high",
+      "spectral_action": "fill_missing_with_inferred",
+      "spectral_inferred_rpm": 7.0,
+      "spectral_best_mean_coherence": 0.40857785216961934,
+      "spectral_best_window_fraction": 0.5454545454545454
+    }
+  }
+}

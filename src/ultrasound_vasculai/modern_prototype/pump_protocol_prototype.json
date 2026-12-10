@@ -1,0 +1,140 @@
+{
+  "schema": "pump_protocol_prototype/v1",
+  "description": "Provisional per-video pump/pulsatile protocol metadata for the three full-video wall-tracking datasets. All entries are INFERRED from exploratory spectral diagnostics and are USER-REVIEWABLE, not ground truth. Other videos can be added under 'videos' using the same segment schema.",
+  "review_instructions": "To correct or confirm protocols: copy this JSON file, edit segment t_start_s/t_end_s/rpm, analysis_start_s/analysis_end_s, and each video's scale_calibration fields as needed; set review_status to 'user_confirmed' and user_confirmed to true once satisfied; add user_correction_notes describing changes. Pass the edited copy to analyze_fullvideo_pulse.py via --protocol-json. Pixel-to-mm scale differs between videos; px_per_mm is left null until the user clicks two points on the visible ultrasound scale and enters their true distance.",
+  "status": "provisional_inferred_user_reviewable",
+  "pulses_per_revolution": 4,
+  "pulse_frequency_hz_formula": "pulse_frequency_hz = rpm / 15  (4 pulses/rev * rpm rev/min / 60 s/min)",
+  "frequency_model": "piecewise-constant rpm(t) from 'segments'; pulse phase is the time integral of rpm(t)/15 Hz",
+  "segment_schema": {
+    "t_start_s": "inclusive start time in seconds",
+    "t_end_s": "exclusive end time in seconds (clamped to the video's analysed range by the analysis script)",
+    "rpm": "pump revolutions per minute (float allowed)",
+    "label": "optional human-readable label"
+  },
+  "scale_calibration_schema": {
+    "status": "not_calibrated | calibrated",
+    "px_per_mm": "pixels per mm derived from the two clicked scale points; null until calibrated",
+    "point1_image_xy": "first user-clicked point on the visible ultrasound scale, image [x, y] px; null until set",
+    "point2_image_xy": "second user-clicked point on the visible ultrasound scale, image [x, y] px; null until set",
+    "true_distance_mm": "true distance in mm between the two clicked points; null until set",
+    "notes": "Calibration workflow: user clicks two points on the visible ultrasound scale and enters their true distance; px_per_mm = pixel distance / true_distance_mm. Not required for relative/percent-change validation but useful for absolute mm reporting."
+  },
+  "videos": {
+    "Day_1_7-28rpm_20231128165804": {
+      "protocol_type": "step",
+      "evidence": "Strong integer-rpm frequency plateaus in windowed spectra consistent with a symmetric step protocol; spectrogram transitions lag/smear due to window length.",
+      "protocol_source": "spectral_inference",
+      "review_status": "user_accepted_data_inferred_protocol",
+      "user_confirmed": true,
+      "user_correction_notes": "User could not recall exact transition times and explicitly accepted the data-inferred symmetric rpm protocol rather than relying on memory.",
+      "analysis_start_s": null,
+      "analysis_end_s": null,
+      "scale_calibration": {
+        "status": "not_calibrated",
+        "px_per_mm": null,
+        "point1_image_xy": null,
+        "point2_image_xy": null,
+        "true_distance_mm": null,
+        "notes": "Pixel-to-mm scale differs between videos. To calibrate: user clicks two points on the visible ultrasound scale and enters their true distance; px_per_mm = pixel distance / true_distance_mm."
+      },
+      "segments": [
+        {
+          "t_start_s": 0.0,
+          "t_end_s": 60.0,
+          "rpm": 7.0,
+          "label": "7rpm"
+        },
+        {
+          "t_start_s": 60.0,
+          "t_end_s": 180.0,
+          "rpm": 14.0,
+          "label": "14rpm"
+        },
+        {
+          "t_start_s": 180.0,
+          "t_end_s": 300.0,
+          "rpm": 21.0,
+          "label": "21rpm"
+        },
+        {
+          "t_start_s": 300.0,
+          "t_end_s": 420.0,
+          "rpm": 28.0,
+          "label": "28rpm"
+        },
+        {
+          "t_start_s": 420.0,
+          "t_end_s": 540.0,
+          "rpm": 21.0,
+          "label": "21rpm"
+        },
+        {
+          "t_start_s": 540.0,
+          "t_end_s": 660.0,
+          "rpm": 14.0,
+          "label": "14rpm"
+        },
+        {
+          "t_start_s": 660.0,
+          "t_end_s": 790.0,
+          "rpm": 7.0,
+          "label": "7rpm"
+        }
+      ]
+    },
+    "Day_2_4.46microm_epctcn_20240814111722": {
+      "protocol_type": "constant",
+      "evidence": "Spectral diagnostics strongly support constant 7 rpm across the usable footage.",
+      "protocol_source": "spectral_inference",
+      "review_status": "user_confirmed",
+      "user_confirmed": true,
+      "user_correction_notes": "User confirmed the 7 rpm interpretation and 270 s cutoff. They noted that the asymmetric waveform may arise because low rpm allows pressure to fall between pulses, with negative pressure narrowing the vessel below baseline.",
+      "analysis_start_s": null,
+      "analysis_end_s": 270.0,
+      "analysis_end_reason": "User-confirmed: footage after ~270 s (4:30) is unusable and is excluded as a protocol/user-confirmed trailing segment.",
+      "scale_calibration": {
+        "status": "not_calibrated",
+        "px_per_mm": null,
+        "point1_image_xy": null,
+        "point2_image_xy": null,
+        "true_distance_mm": null,
+        "notes": "Pixel-to-mm scale differs between videos. To calibrate: user clicks two points on the visible ultrasound scale and enters their true distance; px_per_mm = pixel distance / true_distance_mm."
+      },
+      "segments": [
+        {
+          "t_start_s": 0.0,
+          "t_end_s": 270.0,
+          "rpm": 7.0,
+          "label": "7rpm"
+        }
+      ]
+    },
+    "Day_2_nitroglycerine_20231129173323": {
+      "protocol_type": "constant",
+      "evidence": "Strongest coherent pulse frequency supports constant 14 rpm, especially later in the video; early frequency estimates are noisy because slow drift/artifacts can dominate.",
+      "protocol_source": "spectral_inference",
+      "review_status": "user_accepted_data_inferred_protocol",
+      "user_confirmed": true,
+      "user_correction_notes": "User considered constant 14 rpm plausible; early weak spectral pulsatility was interpreted as little mechanical vessel width response rather than evidence against the pump frequency.",
+      "analysis_start_s": null,
+      "analysis_end_s": null,
+      "scale_calibration": {
+        "status": "not_calibrated",
+        "px_per_mm": null,
+        "point1_image_xy": null,
+        "point2_image_xy": null,
+        "true_distance_mm": null,
+        "notes": "Pixel-to-mm scale differs between videos. To calibrate: user clicks two points on the visible ultrasound scale and enters their true distance; px_per_mm = pixel distance / true_distance_mm."
+      },
+      "segments": [
+        {
+          "t_start_s": 0.0,
+          "t_end_s": 1030.0,
+          "rpm": 14.0,
+          "label": "14rpm"
+        }
+      ]
+    }
+  }
+}
