@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [
-  {name = "Cameron Brown"},
+  {name = "Cambrin Kemble-Diaz"},
 ]
 keywords = ["ultrasound", "vessel", "wall-tracking", "vascular", "image-analysis"]
 classifiers = [
@@ -30,6 +30,11 @@ dependencies = [
   "opencv-python>=4.8",
   "Pillow>=10.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/camKD98/ultrasound-vasculAI"
+Repository = "https://github.com/camKD98/ultrasound-vasculAI"
+Issues = "https://github.com/camKD98/ultrasound-vasculAI/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=7.4", "build>=1.0"]

@@ -65,11 +65,15 @@ Requirements: Python 3.10+ and the dependencies in `pyproject.toml`
 environment is also provided in `environment.yml`.
 
 ```bash
+git clone https://github.com/camKD98/ultrasound-vasculAI.git
+cd ultrasound-vasculAI
+
 # Option A: conda/mamba
 conda env create -f environment.yml
 conda activate ultrasound-vasculai
+pip install .
 
-# Option B: pip (into any Python >= 3.10 environment)
+# Option B: pip-only (into any Python >= 3.10 environment)
 pip install .
 ```
 
@@ -264,4 +268,4 @@ information.
 
 ## License
 
-MIT License — see `LICENSE`. Copyright (c) 2026 Cameron Brown.
+MIT License — see `LICENSE`. Copyright (c) 2026 Cambrin Kemble-Diaz.

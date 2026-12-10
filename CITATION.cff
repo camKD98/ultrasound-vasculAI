@@ -5,8 +5,8 @@ title: "ultrasound-vasculAI"
 version: "0.1.0"
 date-released: "2026-12-10"
 authors:
-  - family-names: Brown
-    given-names: Cameron
+  - family-names: Kemble-Diaz
+    given-names: Cambrin
 abstract: >-
   Semi-automated ultrasound vessel wall-tracking and pulsatile dilation
   analysis. A command-line pipeline that tracks near/far vessel walls from
@@ -22,11 +22,12 @@ keywords:
   - image analysis
   - research software
 license: MIT
+repository-code: "https://github.com/camKD98/ultrasound-vasculAI"
 preferred-citation:
   type: software
   title: "ultrasound-vasculAI"
   version: "0.1.0"
   authors:
-    - family-names: Brown
-      given-names: Cameron
+    - family-names: Kemble-Diaz
+      given-names: Cambrin
   year: 2026
